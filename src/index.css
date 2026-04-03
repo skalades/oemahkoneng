@@ -1,0 +1,216 @@
+:root {
+  /* Aurora Vibrant Light Variables */
+  --bg-color: #fcefe3;
+  --bg-secondary: transparent; /* Use glass on sections */
+  
+  /* Advanced Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-bg-hover: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 8px 32px 0 rgba(194, 159, 90, 0.2);
+  
+  /* Typography Colors */
+  --text-primary: #1e1b18; /* Rich dark brown/grey */
+  --text-secondary: #5e544c;
+  
+  /* Accents */
+  --accent-gold: #c2941c;
+  --accent-gold-hover: #dbad37;
+  --accent-gold-glow: rgba(194, 148, 28, 0.5);
+  
+  /* Utilities */
+  --border-color: rgba(0, 0, 0, 0.05);
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Mesh Gradient Colors */
+  --mesh-color-1: #ffedd5; /* Orange-100 */
+  --mesh-color-2: #fef08a; /* Yellow-200 */
+  --mesh-color-3: #fce7f3; /* Pink-100 */
+  --mesh-color-4: #e0f2fe; /* Blue-100 */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  
+  /* Aurora Animated Mesh Background */
+  background: 
+    radial-gradient(at 0% 0%, var(--mesh-color-1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, var(--mesh-color-2) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, var(--mesh-color-3) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, var(--mesh-color-4) 0px, transparent 50%);
+  background-size: 200% 200%;
+  animation: auroraFlow 20s ease-in-out infinite alternate;
+  background-attachment: fixed;
+}
+
+@keyframes auroraFlow {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 50% 100%; }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.section {
+  padding: 8rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 3.5rem;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: var(--accent-gold);
+  border-radius: 4px;
+}
+
+.text-gold {
+  color: var(--accent-gold);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  border: none;
+  outline: none;
+  backdrop-filter: blur(10px);
+}
+
+.btn-primary {
+  background: var(--accent-gold);
+  color: #fff;
+  box-shadow: 0 4px 20px var(--accent-gold-glow);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.btn-primary:hover {
+  background: var(--accent-gold-hover);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(194, 148, 28, 0.4);
+}
+
+.btn-outline {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  border: 1px solid rgba(194, 148, 28, 0.4);
+  box-shadow: var(--glass-shadow);
+}
+
+.btn-outline:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--accent-gold);
+  transform: translateY(-3px) scale(1.02);
+}
+
+/* Deep Glassmorphism Foundation */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+  padding: 2.5rem;
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Inner glow for glass card */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 100%);
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.glass-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  transform: translateY(-10px);
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 20px 40px rgba(194, 159, 90, 0.3);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 5rem 1.5rem;
+  }
+  .section-title {
+    font-size: 2.2rem;
+  }
+  .app-container {
+    padding-bottom: 5rem;
+  }
+}
